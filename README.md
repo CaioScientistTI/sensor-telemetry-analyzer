@@ -30,3 +30,14 @@ python3 -m unittest discover -s tests -v
 - Suporte a múltiplos sensores com estatísticas agrupadas por `sensor_id`
 - Janela móvel para detectar deriva (drift) ao longo do tempo
 - Exportar anomalias para CSV e plotar séries com matplotlib
+
+## Resultado verificável
+Com os dados de exemplo (120 leituras): **3 anomalias detectadas** —
+2 por z-score de vibração e 1 por limite físico de temperatura
+(124,59 °C). Suíte: **4 testes automatizados, todos passando**.
+
+## O que aprendi
+- Separar validação de entrada, cálculo e apresentação deixa o código
+  testável sem arquivos temporários.
+- Z-score sozinho gera falso positivo em séries curtas; combinar com
+  limite físico dá um critério mais defensável para manutenção.
